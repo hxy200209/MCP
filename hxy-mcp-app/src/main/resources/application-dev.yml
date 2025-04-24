@@ -1,0 +1,32 @@
+server:
+  port: 8090
+
+spring:
+  main:
+    web-application-type: none
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: 123456
+    url: jdbc:postgresql://127.0.0.1:5432/postgres
+    type: com.zaxxer.hikari.HikariDataSource
+  ai:
+    openai:
+      base-url: https://pro-share-aws-api.zcyai.com/
+      api-key: sk-wGGsZrZVQgwvQXJB315c4cE1948c4228Ad97988aDd5f81F2
+      embedding-model: text-embedding-ada-002
+      embedding:
+        options:
+          num-batch: 1536
+    ollama:
+      base-url: http://a217fe219b624903a639-deepseek-r1-llm-api.gcs-xy1a.jdcloud.com/
+      mode:
+      embedding-model: nomic-embed-text
+      embedding:
+        options:
+          num-batch: 768
+
+logging:
+  level:
+    root: info
+  config: classpath:logback-spring.xml
