@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "mcp-server-csdn": {
+      "command": "java",
+      "args": [
+        "-Dspring.ai.mcp.server.stdio=true",
+        "-Dfile.encoding=utf-8",
+        "-jar",
+        "F:\\apache-maven-3.8.8\\repository\\cn\\bugstack\\mcp\\mcp-server-csdn\\1.0.0\\mcp-server-csdn-1.0.0.jar",
+        "--csdn.api.categories=Java场景面试宝典",
+        "--csdn.api.cookie=UN=hxy3532; p_uid=U010000; Hm_up_6bcd52f51e9b3dce32bec4a3997715ac=%7B%22islogin%22%3A%7B%22value%22%3A%221%22%2C%22scope%22%3A1%7D%2C%22isonline%22%3A%7B%22value%22%3A%221%22%2C%22scope%22%3A1%7D%2C%22isvip%22%3A%7B%22value%22%3A%220%22%2C%22scope%22%3A1%7D%2C%22uid_%22%3A%7B%22value%22%3A%22hxy3532%22%2C%22scope%22%3A1%7D%7D; cf_clearance=9k5NS3Plw2CHLGsQpAG3PUNM5QdL4t2OnCuSV8cF8Cc-1714225040-1.0.1.1-osA7dxqIhnrETF_IS6ukIeyesuBHAdExvfIZI2JATSYvfTtOgLwHrTOlEVr8ld1GBXp0Wfq8olK8ytNHWpt0IA; cf_clearance=u9Wn49tmHOC57uC1S33rLohwVxGLE0zEV9r2R4OlwtA-1715862644-1.0.1.1-8xW7VL1p2rjOJ3Hzvu12hh.Hb97WDXAf63lL6amgsaUr6gQKZYoR3a9ehravDx_9Rzp8qdGfS8E9F9981tpB9g; fid=20_12674570557-1734006027956-369632; FCNEC=%5B%5B%22AKsRol86018iacq0HcyN5LV-gh6DSfaOFx7UYy1sEkX5nh5gfEc2hphh5pclA5_ldbKyMptN2B-YkoIeL9f1ok2NbIock0jT-3DjeL06RI5e65wUpJn0FDF69onxSRXmQzTypsUSwkU98lrzEGG21B0bkJWPVxqjlQ%3D%3D%22%5D%5D; uuid_tt_dd=10_18823042700-1735813747778-646473; c_dl_prid=-; c_dl_rid=1736062679699_887261; c_dl_fref=https://blog.csdn.net/qq_44886213/article/details/123349273; c_dl_fpage=/download/weixin_38545117/14851101; c_dl_um=-; UserName=hxy3532; UserInfo=a8c272a3b85d478fbfa36a3c3bb50c75; UserToken=a8c272a3b85d478fbfa36a3c3bb50c75; UserNick=hxy3532; AU=0F7; BT=1740562103898; csdn_newcert_hxy3532=1; _clck=1syh9kf%7C2%7Cfui%7C0%7C1563; __gads=ID=42e393e042486dbd:T=1721192075:RT=1742908822:S=ALNI_MYNSJuKbCyUXCyLadI9G689yfHs0g; __gpi=UID=00000e96c8c9f0f9:T=1721192075:RT=1742908822:S=ALNI_MaCuG8pEa8XFri_S8ejUxIHofQTPQ; __eoi=ID=f16d4445abb8e4a6:T=1734007386:RT=1742908822:S=AA-AfjZcUE_BgYex8e6V87LuJyN7; dc_session_id=10_1745583735069.680661; c_first_ref=www.bing.com; c_first_page=https%3A//www.csdn.net/; c_dsid=11_1745583746240.007856; c_segment=9; c_page_id=default; c-sidebar-collapse=0; Hm_lvt_6bcd52f51e9b3dce32bec4a3997715ac=1744097788,1745583747; HMACCOUNT=065E1F406D424AD0; c_ab_test=1; dc_sid=4d85f6273e22cb3673585fb7f6a9e6a3; creativeSetApiNew=%7B%22toolbarImg%22%3A%22https%3A//img-home.csdnimg.cn/images/20231011044944.png%22%2C%22publishSuccessImg%22%3A%22https%3A//img-home.csdnimg.cn/images/20240229024608.png%22%2C%22articleNum%22%3A0%2C%22type%22%3A0%2C%22oldUser%22%3Afalse%2C%22useSeven%22%3Atrue%2C%22oldFullVersion%22%3Afalse%2C%22userName%22%3A%22hxy3532%22%7D; c_pref=https%3A//www.bing.com/; c_ref=https%3A//www.csdn.net/; Hm_lpvt_6bcd52f51e9b3dce32bec4a3997715ac=1745583750; log_Id_pv=4; log_Id_view=87; log_Id_click=5; dc_tos=sv9x8m"
+      ]
+    }
+  }
+}

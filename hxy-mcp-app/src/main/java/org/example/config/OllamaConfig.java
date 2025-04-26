@@ -1,5 +1,7 @@
 package org.example.config;
 
+import lombok.extern.slf4j.Slf4j;
+import org.junit.runner.RunWith;
 import org.springframework.ai.ollama.OllamaEmbeddingModel;
 import org.springframework.ai.ollama.api.OllamaApi;
 import org.springframework.ai.ollama.api.OllamaOptions;
@@ -8,7 +10,7 @@ import org.springframework.ai.vectorstore.pgvector.PgVectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
-
+@Slf4j
 @Configuration
 public class OllamaConfig {
 

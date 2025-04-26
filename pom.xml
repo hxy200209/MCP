@@ -10,6 +10,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>hxy-mcp-app</module>
+        <module>hxy-mcp-trigger</module>
     </modules>
 
     <properties>

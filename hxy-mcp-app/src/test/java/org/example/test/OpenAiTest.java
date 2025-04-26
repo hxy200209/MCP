@@ -61,9 +61,9 @@ public class OpenAiTest {
     @Test
     public void test_call() {
         ChatResponse response = openAiChatModel.call(new Prompt(
-                "1+1",
+                "告诉我具体的版本号，如：gpt-4，gpt-4.1-mini",
                 OpenAiChatOptions.builder()
-                        .model("gpt-4o")
+                        .model("gpt-4.1-mini")
                         .build()));
 
         log.info("测试结果(call):{}", JSON.toJSONString(response));
@@ -79,7 +79,7 @@ public class OpenAiTest {
         ChatResponse response = openAiChatModel.call(new Prompt(
                 userMessage,
                 OpenAiChatOptions.builder()
-                        .model("gpt-4o")
+                        .model("gpt-4.1-mini ")
                         .build()));
 
         log.info("测试结果(images):{}", JSON.toJSONString(response));

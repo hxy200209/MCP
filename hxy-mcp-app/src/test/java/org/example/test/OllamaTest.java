@@ -1,10 +1,8 @@
 package org.example.test;
 
-
 import com.alibaba.fastjson.JSON;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.example.test.Utils.TokenTextSplitterWithContext;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.ai.chat.messages.AssistantMessage;
@@ -19,7 +17,6 @@ import org.springframework.ai.model.Media;
 import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.ai.ollama.api.OllamaOptions;
 import org.springframework.ai.reader.tika.TikaDocumentReader;
-import org.springframework.ai.transformer.splitter.TextSplitter;
 import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.SimpleVectorStore;
@@ -48,13 +45,13 @@ public class OllamaTest {
     @Value("classpath:data/dog.png")
     private org.springframework.core.io.Resource imageResource;
 
-    @jakarta.annotation.Resource(name = "ollamaSimpleVectorStore")
+    @Resource(name = "ollamaSimpleVectorStore")
     private SimpleVectorStore simpleVectorStore;
 
-    @jakarta.annotation.Resource(name = "ollamaPgVectorStore")
+    @Resource(name = "ollamaPgVectorStore")
     private PgVectorStore pgVectorStore;
 
-    @jakarta.annotation.Resource
+    @Resource
     private TokenTextSplitter tokenTextSplitter;
 
     @Test
@@ -65,7 +62,7 @@ public class OllamaTest {
     @Test
     public void test_call() {
         ChatResponse response = ollamaChatModel.call(new Prompt(
-                "1+1+1",
+                "1+1",
                 OllamaOptions.builder().model("deepseek-r1:1.5b").build()));
 
         log.info("测试结果(call):{}", JSON.toJSONString(response));
@@ -115,22 +112,19 @@ public class OllamaTest {
         TikaDocumentReader reader = new TikaDocumentReader("./data/file.txt");
 
         List<Document> documents = reader.get();
-        TokenTextSplitterWithContext splitter = new TokenTextSplitterWithContext(100, 20);
-        List<Document> documentSplitterList = splitter.split(documents);
+        List<Document> documentSplitterList = tokenTextSplitter.apply(documents);
 
-        documents.forEach(doc -> doc.getMetadata().put("knowledge", "ai知识库"));
-        documentSplitterList.forEach(doc -> doc.getMetadata().put("knowledge", "ai知识库"));
+        documents.forEach(doc -> doc.getMetadata().put("knowledge", "知识库名称v3"));
+        documentSplitterList.forEach(doc -> doc.getMetadata().put("knowledge", "知识库名称v3"));
 
         pgVectorStore.accept(documentSplitterList);
 
         log.info("上传完成");
     }
 
-
-
     @Test
     public void chat() {
-        String message = "人工智能学科始于哪一年";
+        String message = "人工智能什么时候开始的";
 
         String SYSTEM_PROMPT = """
                 Use the information from the DOCUMENTS section to provide accurate answers but act as if you knew this information innately.
@@ -143,7 +137,7 @@ public class OllamaTest {
         SearchRequest request = SearchRequest.builder()
                 .query(message)
                 .topK(5)
-                .filterExpression("knowledge == 'ai知识库'")
+                .filterExpression("knowledge == '知识库名称v3'")
                 .build();
 
         List<Document> documents = pgVectorStore.similaritySearch(request);
@@ -164,7 +158,5 @@ public class OllamaTest {
 
         log.info("测试结果:{}", JSON.toJSONString(chatResponse));
     }
-
-
 
 }
